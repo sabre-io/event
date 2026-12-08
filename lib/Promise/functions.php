@@ -16,39 +16,35 @@ use Sabre\Event\Promise;
  */
 
 /**
- * This function takes an array of Promises, and returns a Promise that
+ * This function takes an iterable of Promises, and returns a Promise that
  * resolves when all the given arguments have resolved.
  *
  * The returned Promise will resolve with a value that's an array of all the
  * values the given promises have been resolved with.
  *
- * This array will be in the exact same order as the array of input promises.
+ * This array will be in the exact same order as the iterable of input promises.
  *
  * If any of the given Promises fails, the returned promise will immediately
  * fail with the first Promise that fails, and its reason.
  *
- * @param Promise<mixed>[] $promises
+ * @param iterable<array-key, Promise<mixed>> $promises
  *
  * @return Promise<mixed>
  */
-function all(array $promises): Promise
+function all(iterable $promises): Promise
 {
     return new Promise(function ($success, $fail) use ($promises): void {
-        if (0 === count($promises)) {
-            $success([]);
-
-            return;
-        }
-
+        $promiseCount = 0;
         $successCount = 0;
         $completeResult = [];
 
         foreach ($promises as $promiseIndex => $subPromise) {
+            ++$promiseCount;
             $subPromise->then(
-                function ($result) use ($promiseIndex, &$completeResult, &$successCount, $success, $promises) {
+                function ($result) use ($promiseIndex, &$completeResult, &$successCount, $success, &$promiseCount) {
                     $completeResult[$promiseIndex] = $result;
                     ++$successCount;
-                    if ($successCount === count($promises)) {
+                    if ($successCount === $promiseCount) {
                         $success($completeResult);
                     }
 
@@ -59,6 +55,10 @@ function all(array $promises): Promise
                     $fail($reason);
                 }
             );
+        }
+
+        if (0 === $promiseCount) {
+            $success([]);
         }
     });
 }
