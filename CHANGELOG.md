@@ -1,6 +1,14 @@
 ChangeLog
 =========
 
+5.1.10 (2026-12-23)
+-------------------
+
+* #174 test: add testListenersOrder (tests only) (@phil-davis)
+* #184 bump versions of GitHub actions (CI only) (@phil-davis)
+* #185 add PHP 8.6 to CI (CI only) (@phil-davis)
+* #188 Allow Promise all to accept iterables (@whoalin1)
+
 5.1.9 (2026-07-07)
 ------------------
 
