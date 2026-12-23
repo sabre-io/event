@@ -1,6 +1,14 @@
 ChangeLog
 =========
 
+6.0.4 (2026-12-23)
+-------------------
+
+* #173 test: add testListenersOrder (tests only) (@phil-davis)
+* #181 bump versions of GitHub actions and recror changes (@phil-davis)
+* #182 add PHP 8.6 to CI (CI only) (@phil-davis)
+* #187 Allow Promise all to accept iterables (@whoalin1)
+
 6.0.3 (2026-07-07)
 ------------------
 * #162 fix: Do not sort listeners differently depending on their type ( @come-nc )
@@ -24,6 +32,19 @@ ChangeLog
 
 * #96 Minor fixes to examples, tests and comments (@phil-davis)
 * #97 PHP min version 7.4 (@phil-davis)
+
+5.1.10 (2026-12-23)
+-------------------
+
+* #174 test: add testListenersOrder (tests only) (@phil-davis)
+* #184 bump versions of GitHub actions (CI only) (@phil-davis)
+* #185 add PHP 8.6 to CI (CI only) (@phil-davis)
+* #188 Allow Promise all to accept iterables (@whoalin1)
+
+5.1.9 (2026-07-07)
+------------------
+
+* #162 fix: Do not sort listeners differently depending on their type (@come-nc)
 
 5.1.8 (2026-04-27)
 ------------------
