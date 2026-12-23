@@ -35,6 +35,29 @@ class FunctionsTest extends \PHPUnit\Framework\TestCase
         self::assertEquals([], $finalValue);
     }
 
+    public function testAllIterable(): void
+    {
+        $promises = function (): \Generator {
+            yield resolve(1);
+            yield resolve(2);
+        };
+
+        $finalValue = Promise\all($promises())->wait();
+
+        self::assertEquals([1, 2], $finalValue);
+    }
+
+    public function testAllEmptyIterable(): void
+    {
+        $promises = function (): \Generator {
+            yield from [];
+        };
+
+        $finalValue = Promise\all($promises())->wait();
+
+        self::assertEquals([], $finalValue);
+    }
+
     public function testAllReject(): void
     {
         $promise1 = new Promise();
