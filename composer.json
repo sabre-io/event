@@ -46,8 +46,8 @@
         }
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.95",
-        "phpstan/phpstan": "^2.3",
+        "friendsofphp/php-cs-fixer": "^3.96",
+        "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-phpunit": "^2.1",
         "phpstan/phpstan-strict-rules": "^2.1",
         "phpstan/extension-installer": "^1.4",
