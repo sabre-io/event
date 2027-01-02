@@ -21,8 +21,8 @@ require __DIR__.'/../vendor/autoload.php';
 
 $tail = popen('tail -fn0 '.escapeshellarg($argv[1]), 'r');
 
-\Sabre\Event\Loop\addReadStream($tail, function () use ($tail) {
+Sabre\Event\Loop\addReadStream($tail, function () use ($tail) {
     echo fread($tail, 4096);
 });
 
-\Sabre\Event\Loop\run();
+Sabre\Event\Loop\run();
