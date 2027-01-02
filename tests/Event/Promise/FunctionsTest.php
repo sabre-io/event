@@ -15,7 +15,7 @@ class FunctionsTest extends \PHPUnit\Framework\TestCase
         $promise2 = new Promise();
 
         $finalValue = 0;
-        Promise\all([$promise1, $promise2])->then(function ($value) use (&$finalValue) {
+        all([$promise1, $promise2])->then(function ($value) use (&$finalValue) {
             $finalValue = $value;
         });
 
@@ -30,7 +30,7 @@ class FunctionsTest extends \PHPUnit\Framework\TestCase
 
     public function testAllEmptyArray()
     {
-        $finalValue = Promise\all([])->wait();
+        $finalValue = all([])->wait();
 
         $this->assertEquals([], $finalValue);
     }
@@ -42,7 +42,7 @@ class FunctionsTest extends \PHPUnit\Framework\TestCase
             yield resolve(2);
         };
 
-        $finalValue = Promise\all($promises())->wait();
+        $finalValue = all($promises())->wait();
 
         self::assertEquals([1, 2], $finalValue);
     }
@@ -53,7 +53,7 @@ class FunctionsTest extends \PHPUnit\Framework\TestCase
             yield from [];
         };
 
-        $finalValue = Promise\all($promises())->wait();
+        $finalValue = all($promises())->wait();
 
         self::assertEquals([], $finalValue);
     }
@@ -64,7 +64,7 @@ class FunctionsTest extends \PHPUnit\Framework\TestCase
         $promise2 = new Promise();
 
         $finalValue = 0;
-        Promise\all([$promise1, $promise2])->then(
+        all([$promise1, $promise2])->then(
             function ($value) use (&$finalValue) {
                 $finalValue = 'foo';
 
@@ -89,7 +89,7 @@ class FunctionsTest extends \PHPUnit\Framework\TestCase
         $promise2 = new Promise();
 
         $finalValue = 0;
-        Promise\all([$promise1, $promise2])->then(
+        all([$promise1, $promise2])->then(
             function ($value) use (&$finalValue) {
                 $finalValue = 'foo';
 
@@ -114,7 +114,7 @@ class FunctionsTest extends \PHPUnit\Framework\TestCase
         $promise2 = new Promise();
 
         $finalValue = 0;
-        Promise\race([$promise1, $promise2])->then(
+        race([$promise1, $promise2])->then(
             function ($value) use (&$finalValue) {
                 $finalValue = $value;
             },
@@ -137,7 +137,7 @@ class FunctionsTest extends \PHPUnit\Framework\TestCase
         $promise2 = new Promise();
 
         $finalValue = 0;
-        Promise\race([$promise1, $promise2])->then(
+        race([$promise1, $promise2])->then(
             function ($value) use (&$finalValue) {
                 $finalValue = $value;
             },
